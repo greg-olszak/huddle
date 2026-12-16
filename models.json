@@ -1,0 +1,23 @@
+{
+  "council_dir": "~/.claude/skills/council",
+  "extra_path": ["~/.gemini/bin"],
+  "env_file": "~/.huddle/.env",
+  "openrouter_url": "https://openrouter.ai/api/v1",
+  "max_participants": 5,
+  "max_tokens": 16000,
+  "max_usd_per_round": 1.0,
+  "models": {
+    "opus":     {"name": "Claude Opus 5.5",      "family": "Anthropic", "via": "claude", "id": "claude-opus-5-5"},
+    "fable":    {"name": "Claude Fable 5.2",     "family": "Anthropic", "via": "claude", "id": "claude-fable-5-2"},
+    "sonnet":   {"name": "Claude Sonnet 5.5",    "family": "Anthropic", "via": "claude", "id": "claude-sonnet-5-5"},
+    "haiku":    {"name": "Claude Haiku 5.5",     "family": "Anthropic", "via": "claude", "id": "claude-haiku-5-5"},
+    "gemini":   {"name": "Gemini 4 Hydrogen",    "family": "Google",    "via": "gemini", "id": "gemini-4-hydrogen-high"},
+    "gpt":      {"name": "GPT 6.2 Sol",          "family": "OpenAI",    "via": "openrouter", "id": "openai/gpt-6.2-sol"},
+    "grok":     {"name": "Grok 4.7",             "family": "xAI",       "via": "openrouter", "id": "x-ai/grok-4.7"},
+    "mistral":  {"name": "Mistral Large 4",      "family": "Mistral",   "via": "openrouter", "id": "mistralai/mistral-large-4-0"},
+    "qwen":     {"name": "Qwen 4 Max",           "family": "Alibaba",   "via": "openrouter", "id": "qwen/qwen4-max"},
+    "deepseek": {"name": "DeepSeek V4 Pro",      "family": "DeepSeek",  "via": "openrouter", "id": "deepseek/deepseek-v4-pro-0813"},
+    "kimi":     {"name": "Kimi K3.1 Pro",        "family": "Moonshot",  "via": "openrouter", "id": "moonshotai/kimi-k3.1-pro"},
+    "glm":      {"name": "GLM 5.4",              "family": "Z.ai",      "via": "openrouter", "id": "z-ai/glm-5.4"}
+  }
+}

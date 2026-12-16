@@ -4,6 +4,9 @@ A Claude Code skill that puts **one question to several AI models at once**. You
 takes part, they answer without seeing each other, then they critique each other's answers
 anonymously. Claude checks the claims and writes the verdict.
 
+One model can be confidently wrong, and asking it to double-check itself often gets you the same
+answer again. A different model, told to find the weakest claim, has a better chance of catching it.
+
 ```
 /huddle Should we move our nightly pg_dump to WAL archiving?
 /huddle qwen,grok,opus: Is this migration plan safe?
@@ -22,6 +25,37 @@ The first form opens a picker. The second skips it.
 
 There is no voting. Models that agree can be wrong together, especially models from the
 same family.
+
+## Example
+
+A real two-round run with Claude Haiku 5.5 and Gemini 4 Hydrogen, shortened and translated from
+Polish.
+
+> **Question:** A one-person company needs backups for a 20 GB PostgreSQL database. Daily
+> `pg_dump` or continuous WAL archiving?
+
+**Recommendation.** Daily `pg_dump -Fc`, stored off the server, with a regular restore test.
+
+**Agreement.** Both chose `pg_dump` in the blind round, for the same reason: one person has to
+run it. Both named losing up to a day of data as the main risk.
+
+**What the critique changed**
+- Gemini adopted the `-Fc` format and added slower restores to its list of downsides.
+- Haiku added a risk it had missed: a failed WAL archive can fill the disk.
+
+**Disputes**
+- *When to switch to WAL.* Haiku: when you cannot lose a day of data. Gemini: only when you
+  cannot lose more than minutes, or need to restore to an exact moment. Until then, dump more often.
+- *"An external disk is fine."* Haiku suggested it. Gemini objected that a disk left plugged in
+  does not protect you from ransomware, fire or theft.
+
+**Checked against the PostgreSQL docs**
+- "Portable between versions" (Gemini) is too broad. Loading a dump into an older major version
+  is not guaranteed.
+- The disk risk is real. If the volume holding `pg_wal/` fills up, PostgreSQL shuts down.
+- Not checked: restore time and whether the dump fits a nightly window. Both depend on the server.
+
+**For you to decide.** How much data you can afford to lose. Neither model could know that.
 
 ## Models
 
